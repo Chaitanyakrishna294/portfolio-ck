@@ -6,8 +6,21 @@ export default function Loader() {
   const textRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
+    // Check if loader has already run in this session
+    const hasLoaded = sessionStorage.getItem('portfolio-loaded');
+    if (hasLoaded) {
+      if (loaderRef.current) {
+        loaderRef.current.style.display = 'none';
+      }
+      return;
+    }
+
     const ctx = gsap.context(() => {
-      const tl = gsap.timeline();
+      const tl = gsap.timeline({
+        onComplete: () => {
+          sessionStorage.setItem('portfolio-loaded', 'true');
+        }
+      });
 
       tl.to(textRef.current, {
         opacity: 1,
@@ -30,6 +43,10 @@ export default function Loader() {
 
     return () => ctx.revert();
   }, []);
+
+  // Prevent flash by checking storage synchronously before rendering on subsequent mounts
+  const isLoaded = typeof window !== 'undefined' && sessionStorage.getItem('portfolio-loaded');
+  if (isLoaded) return null;
 
   return (
     <div

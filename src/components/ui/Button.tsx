@@ -1,4 +1,5 @@
 import React from 'react';
+import { Link } from 'react-router-dom';
 import { cn } from '../../lib/utils';
 import { ArrowUpRight } from 'lucide-react';
 
@@ -37,15 +38,28 @@ export function Button({
   );
 
   if (href) {
+    const isExternal = external || href.startsWith('http') || href.startsWith('mailto:') || href.startsWith('tel:');
+
+    if (isExternal) {
+      return (
+        <a 
+          href={href} 
+          className={combinedClassName}
+          target="_blank"
+          rel="noreferrer"
+        >
+          {content}
+        </a>
+      );
+    }
+
     return (
-      <a 
-        href={href} 
+      <Link 
+        to={href} 
         className={combinedClassName}
-        target={external ? "_blank" : undefined}
-        rel={external ? "noreferrer" : undefined}
       >
         {content}
-      </a>
+      </Link>
     );
   }
 

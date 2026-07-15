@@ -12,11 +12,22 @@ import Home from './pages/Home';
 const ProjectDetail = lazy(() => import('./pages/ProjectDetail'));
 
 function ScrollToTop() {
-  const { pathname } = useLocation();
+  const { pathname, hash } = useLocation();
 
   useEffect(() => {
-    window.scrollTo(0, 0);
-  }, [pathname]);
+    if (hash) {
+      // Find element and scroll to it after a short delay for rendering
+      const element = document.getElementById(hash.substring(1));
+      if (element) {
+        const timer = setTimeout(() => {
+          element.scrollIntoView({ behavior: 'auto' });
+        }, 120);
+        return () => clearTimeout(timer);
+      }
+    } else {
+      window.scrollTo(0, 0);
+    }
+  }, [pathname, hash]);
 
   return null;
 }

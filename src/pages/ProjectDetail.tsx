@@ -306,7 +306,9 @@ export default function ProjectDetail() {
   if (!data) return <div className="min-h-screen bg-bg-primary text-text-primary flex items-center justify-center font-mono">LOADING...</div>;
 
   const handleBack = () => {
-    if (projectIndex !== undefined) {
+    if (id === 'reminder') {
+      navigate('/#currently-building');
+    } else if (projectIndex !== undefined) {
       navigate(`/?project=${projectIndex}#projects`);
     } else {
       navigate('/#projects');

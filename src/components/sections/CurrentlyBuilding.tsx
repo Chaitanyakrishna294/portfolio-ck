@@ -61,7 +61,7 @@ export default function CurrentlyBuilding() {
   ];
 
   return (
-    <section ref={sectionRef} className="py-[160px] px-6 bg-bg-secondary relative overflow-hidden">
+    <section id="currently-building" ref={sectionRef} className="py-[160px] px-6 bg-bg-secondary relative overflow-hidden">
       {/* Background glow */}
       <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-primary/5 rounded-full blur-3xl z-[0]" />
 
